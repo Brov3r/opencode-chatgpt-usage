@@ -19,20 +19,39 @@ This plugin is based on [opencode-codex-limits-plugin](https://github.com/yassir
 
 You need OpenCode V2 and a compatible ChatGPT OAuth connection. Tested with OpenCode 2.5.1.
 
-1. Clone or download this repository to `~/.config/opencode/opencode-chatgpt-usage`.
-2. Add `./opencode-chatgpt-usage` to `plugins` in `~/.config/opencode/opencode.json`, replacing any previous Codex limits entry.
+### 🚀 Install from npm
+
+If you already use a local copy or another Codex limits plugin, remove its configuration entry first to avoid duplicate panels. Then run:
+
+```sh
+opencode plugin add @brov3r/opencode-chatgpt-usage@latest
+```
+
+OpenCode installs the [npm package](https://www.npmjs.com/package/@brov3r/opencode-chatgpt-usage) globally and keeps it up to date. To pin a release, replace `@latest` with `@0.1.0`.
+
+If npm returns `404` for the package archive, install the same release directly from its GitHub tag instead:
+
+```sh
+opencode plugin add "github:Brov3r/opencode-chatgpt-usage#v0.1.0"
+```
+
+### ⚙️ Manual configuration
+
+Instead of running the command, add the package to the existing `plugins` array in `~/.config/opencode/opencode.json`. This single entry loads both the server and terminal components.
 
 ```json
 {
   "$schema": "https://opencode.ai/config.json",
-  "plugins": ["./opencode-chatgpt-usage"]
+  "plugins": ["@brov3r/opencode-chatgpt-usage@latest"]
 }
 ```
 
-3. In `/connect`, select **OpenAI** and activate **Codex browser (legacy)** or **Codex device code (legacy)**.
-4. Select an `openai/` model and open a session with the sidebar visible.
+For a local installation, clone this repository to `~/.config/opencode/opencode-chatgpt-usage` and use `"./opencode-chatgpt-usage"` in place of the npm package name.
 
-OpenCode loads both the server and terminal components from this entry. No build is required.
+### 🔑 Connect ChatGPT
+
+1. In `/connect`, select **OpenAI** and activate **Codex browser (legacy)** or **Codex device code (legacy)**.
+2. Select an `openai/` model and open a session with the sidebar visible.
 
 **Connection requirements:** the plugin needs an OAuth connection with a ChatGPT account ID. The newer **Sign in with ChatGPT** token-sharing flow and API keys do not provide the required access. Never put tokens or cookies in the plugin configuration.
 
