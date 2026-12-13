@@ -1,0 +1,29 @@
+{
+  "name": "@brov3r/opencode-chatgpt-usage",
+  "version": "0.1.0",
+  "description": "ChatGPT subscription limits, reset credits and usage forecasts in the OpenCode V2 sidebar.",
+  "author": "Brov3r",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Brov3r/opencode-chatgpt-usage.git"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "files": [
+    "src/",
+    "assets/preview.png",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./src/index.js",
+    "./tui": "./src/tui.js",
+    "./rpc": "./src/rpc.js"
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}
